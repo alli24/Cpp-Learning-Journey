@@ -1,1 +1,2128 @@
 
+#pragma once
+#include <iostream>
+#include<cmath>
+#include<string>
+#include <iostream>
+#include<cmath>
+#include<string>
+#include <cstring>
+#include<iomanip>
+#include<vector>
+#include<memory>
+#include"ReadInput.h";
+#include<list>
+#include <sstream>
+#include <process.h> // for exit()
+#include <fstream>
+#include<stack>
+#include<cstdlib>
+#include<cctype>
+#include<cassert>
+using namespace std;
+
+
+namespace MyProblm3
+{
+
+	// Problem 1 And 2
+    
+	void FillArraywithRandom(int arr[3][3], int Rows, int Col)
+	{
+		for (int i = 0; i < Rows; i++)
+		{
+			for (int j = 0; j < Col; j++)
+			{
+				arr[i][j] = MyReadInput::RandomNumber(1, 100);
+			}
+		}
+	}
+	int SumRows(int arr[3][3], int Rows, int Col)
+	{
+		int Sum = 0;
+		for (int i = 0; i <= Col - 1; i++)
+		{
+			Sum += arr[Rows][i];
+		}
+		return Sum;
+	}
+	void PrintMatrxce(int arr[3][3], int Rows, int Col)
+	{
+		for (int i = 0; i < Rows; i++)
+		{
+			for (int j = 0; j < Col; j++)
+			{
+				cout << setw(2) << arr[i][j] << "     ";
+			}
+			cout << endl;
+		}
+	}
+	void PrintEcachRows(int arr[3][3], int Rows, int Col)
+	{
+		for (int i = 0; i < Rows; i++)
+		{
+			cout << " Rows " << i + 1 << " Sum = " << SumRows(arr, i, Col) << endl;
+		}
+	}
+
+	// Problem 3
+
+	void SumMatixRowsInArry(int arr[3], int Matrixce[3][3], int Rows, int Col)
+	{
+		for (int i = 0; i < Rows; i++)
+		{
+			arr[i] = SumRows(Matrixce, i, Col);
+		}
+	}
+	void  PrintRowsSumArray(int arr[3], int Rows)
+	{
+		for (int i = 0; i < Rows; i++)
+		{
+			cout << " Rows " << i + 1 << " Sum = " << arr[i] << endl;
+		}
+	}
+
+
+	// Problem 4
+
+	int ColSum(int arr[3][3], int Rows, int Col)
+	{
+		int Sum = 0;
+		for (int i = 0; i <= Rows - 1; i++)
+		{
+			Sum += arr[i][Col];
+		}
+		return Sum;
+	}
+
+	// Problem 5
+
+	void SumMatixColInArry(int arr[3], int Matrixce[3][3], int Rows, int Col)
+	{
+		for (int i = 0; i < Col; i++)
+		{
+			arr[i] = ColSum(Matrixce, Col, i);
+		}
+	}
+
+	// Problem 6
+
+	void FillArraywithOrdered(int arr[3][3], int Rows, int Col)
+	{
+		int counter = 0;
+		for (int i = 0; i < Rows; i++)
+		{
+			for (int j = 0; j < Col; j++)
+			{
+				counter++;
+				arr[i][j] = counter;
+			}
+		}
+	}
+
+
+	// Problem 7
+	void TransposeMatrix(int arr[3][3], int transpose[3][3], int Rows, int Col)
+	{
+		for (int i = 0; i < Rows; i++)
+		{
+			for (int j = 0; j < Col; j++)
+			{
+				transpose[j][i] = arr[i][j];
+			}
+			cout << endl;
+		}
+	}
+
+
+
+	// Problem 8
+
+	void MultiplyTwoMatrix(int arr3[3][3], int arr[3][3], int arr2[3][3], int Rows, int Col)
+	{
+		for (int i = 0; i < Rows; i++)
+		{
+			for (int j = 0; j < Col; j++)
+			{
+				arr3[i][j] = arr[i][j] * arr2[i][j];
+			}
+		}
+	}
+
+	// Problem 9
+
+	void PrintMiddleRowOfMatrix(int arr[3][3], int Rows, int Col)
+	{
+		short MiddleRow = Rows / 2;
+		for (int j = 0; j < Col; j++)
+		{
+			printf(" %0*d  ", 2, arr[MiddleRow][j]);
+		}
+	}
+	void PrintMiddleColOfMatrix(int arr[3][3], int Rows, int Col)
+	{
+		short MiddleCol = Col / 2;
+		for (int i = 0; i < Rows; i++)
+		{
+			printf("\n %0*d  ", 2, arr[i][MiddleCol]);
+		}
+	}
+
+
+
+	// Problem 10
+
+
+	int SumMatrix(int arr[3][3], int Row, int Col)
+	{
+		int Sum = 0;
+		for (int i = 0; i < Row; i++)
+		{
+			for (int j = 0; j < Col; j++)
+			{
+				Sum += arr[i][j];
+			}
+		}
+		return Sum;
+	}
+
+
+	// Problem 11
+
+	bool AreEqualMatrices(int arr1[3][3], int arr2[3][3], int Rows, int Col)
+	{
+		return (SumMatrix(arr1, 3, 3) == SumMatrix(arr2, 3, 3));
+	}
+
+	// Problem 12
+
+	bool AreTypicalMatrces(int arr[3][3], int arr2[3][3], int Rows, int Col)
+	{
+		for (int i = 0; i < Rows; i++)
+		{
+			for (int j = 0; j < Col; j++)
+			{
+				if (arr[i][j] != arr2[i][j])
+					return false;
+			}
+		}
+		return true;
+	}
+
+
+
+	// Problem 13
+
+
+	bool IsIdentityMatrxce(int arr[3][3], int Rows, int Col)
+	{
+		for (int i = 0; i < Rows; i++)
+		{
+			for (int j = 0; j < Col; j++)
+			{
+				if (i == j && arr[i][j] != 1)
+				{
+					return false;
+				}
+				else if (i != j && arr[i][j] != 0)
+				{
+					return false;
+				}
+			}
+		}
+		return true;
+	}
+
+
+
+
+	// Problem 14
+
+
+	bool IsScalarMatrxce(int arr[3][3], int Rows, int Col)
+	{
+		int FirstDiagElement = arr[0][0];
+
+		for (int i = 0; i < Rows; i++)
+		{
+			for (int j = 0; j < Col; j++)
+			{
+				if (i == j && arr[i][j] != FirstDiagElement)
+				{
+					return false;
+				}
+				else if (i != j && arr[i][j] != 0)
+				{
+					return false;
+				}
+			}
+		}
+		return true;
+	}
+
+	// Problem 15
+
+
+	int CountNumberInMatrix(int arr[3][3], int Rows, int Col, int Number)
+	{
+
+		int Counter = 0;
+
+		for (int i = 0; i < Rows; i++)
+		{
+			for (int j = 0; j < Col; j++)
+			{
+
+				if (Number == arr[i][j])
+				{
+					Counter++;
+				}
+
+			}
+		}
+		return Counter;
+	}
+
+
+
+
+
+	// Problem 16
+
+	bool IsSparceMatrxce(int arr[3][3], int Rows, int Col)
+	{
+		short MatrixSize = Rows * Col;
+
+		return (MyProblm3::CountNumberInMatrix(arr, 3, 3, 0) >= ceil((float)MatrixSize / 2));
+	}
+
+
+	// Problem 17
+
+
+
+	bool IsNumberInMatrix(int arr[3][3], int Rows, int Col, int Number)
+	{
+
+		for (int i = 0; i < Rows; i++)
+		{
+			for (int j = 0; j < Col; j++)
+			{
+				if (arr[i][j] == Number)
+				{
+					return true;
+
+				}
+
+			}
+		}
+		return false;
+	}
+
+
+
+	// Problem 18
+
+	void PrintIntersectedNumbers(int arr[3][3], int arr2[3][3], int Rows, int Col)
+	{
+		int Number;
+		for (int i = 0; i < Rows; i++)
+		{
+			for (int j = 0; j < Col; j++)
+			{
+				Number = arr[i][j];
+				if (MyProblm3::IsNumberInMatrix(arr2, 3, 3, Number))
+					cout << setw(3) << Number << "  ";
+			}
+		}
+	}
+
+
+
+
+
+	// Problem 19
+
+
+	int MinNumberInMatrix(int arr[3][3], int Rows, int Col)
+	{
+
+		int Min = arr[0][0];
+		for (int i = 0; i < Rows; i++)
+		{
+			for (int j = 0; j < Col; j++)
+			{
+				if (arr[i][j] < Min)
+				{
+					Min = arr[i][j];
+				}
+			}
+		}
+		return Min;
+	}
+
+
+	int MixNumberInMatrix(int arr[3][3], int Rows, int Col)
+	{
+
+		int Mix = arr[0][0];
+		for (int i = 0; i < Rows; i++)
+		{
+			for (int j = 0; j < Col; j++)
+			{
+				if (arr[i][j] > Mix)
+				{
+					Mix = arr[i][j];
+				}
+			}
+		}
+		return Mix;
+	}
+
+
+
+	// Problem 20
+
+
+
+	bool IsPalindromeMatrix(int arr[3][3], int Rows, int Col)
+	{
+		for (int i = 0; i < Rows; i++)
+		{
+			for (int j = 0; j < Col / 2; j++)
+			{
+				if (arr[i][j] != arr[i][Col - 1 - j])
+				{
+					return false;
+				}
+			}
+		}
+		return true;;
+	}
+
+
+
+
+
+	// Problem 21
+
+
+
+
+	void PrintFibonacciUsingLoop(int Number)
+	{
+		int Prev1 = 1;
+		int Prev2 = 0;
+		int Fib = 0;
+		for (int i = 2; i <= Number; i++)
+		{
+			Fib = Prev1 + Prev2;
+			cout << Fib << " ";
+			Prev2 = Prev1;
+			Prev1 = Fib;
+		}
+	}
+
+	// Problem 22
+
+	void PrintFibonacciUsingRecurion(int Number, int Prev1 = 1, int Prev2 = 0)
+	{
+
+		int Fib = 0;
+		if (Number > 0)
+		{
+			Fib = Prev1 + Prev2;
+			Prev2 = Prev1;
+			Prev1 = Fib;
+			cout << Fib << " ";
+
+			PrintFibonacciUsingRecurion(Number - 1, Prev1, Prev2);
+		}
+	}
+
+
+	// Problem 23 
+
+
+
+	void PrintFirstLetterOfEachWord(string S1)
+	{
+		bool IsFirstLetter = true;
+
+		for (int i = 0; i < S1.length(); i++)
+		{
+			if (S1[i] != ' ' && IsFirstLetter)
+				cout << S1[i] << endl;
+			IsFirstLetter = (S1[i] == ' ' ? true : false);
+		}
+	}
+
+
+	// Problem 24
+
+
+
+	string UpperFirstLetterOfEachWord(string S1)
+	{
+		bool IsFirstLetter = true;
+
+		for (int i = 0; i < S1.length(); i++)
+		{
+			if (S1[i] != ' ' && IsFirstLetter)
+			{
+				S1[i] = toupper(S1[i]);
+			}
+
+			IsFirstLetter = (S1[i] == ' ' ? true : false);
+		}
+		return S1;
+	}
+
+
+
+
+
+	// Problem 25
+
+
+
+	string LowerFirstLetterOfEachWord(string S1)
+	{
+		bool IsFirstLetter = true;
+
+		for (int i = 0; i < S1.length(); i++)
+		{
+			if (S1[i] != ' ' && IsFirstLetter)
+			{
+				S1[i] = tolower(S1[i]);
+			}
+
+			IsFirstLetter = (S1[i] == ' ' ? true : false);
+		}
+		return S1;
+	}
+
+
+
+
+	// Problem 26
+
+
+
+	string LowerAllString(string S1)
+	{
+		for (int i = 0; i < S1.length(); i++)
+		{
+			S1[i] = tolower(S1[i]);
+		}
+		return S1;
+	}
+	string UpperAllString(string S1)
+	{
+		for (int i = 0; i < S1.length(); i++)
+		{
+			S1[i] = toupper(S1[i]);
+		}
+		return S1;
+	}
+
+	// Problem 27
+
+
+
+
+	char InvertLetterCase(char C1)
+	{
+		return isupper(C1) ? tolower(C1) : toupper(C1);
+	}
+
+
+	// Problem 28
+
+	string InvertAllStringLettersCase(string S1)
+	{
+		for (int i = 0; i < S1.length(); i++)
+		{
+			S1[i] = InvertLetterCase(S1[i]);
+		}
+		return S1;
+	}
+
+	// Problem 29
+
+
+	enum enWhatToCount { SmallLetters = 1, CapitalLetters = 2, CountAll = 3 };
+	short CountLetters(string S1, enWhatToCount WhatToCount = enWhatToCount::CountAll)
+	{
+		if (WhatToCount == enWhatToCount::CountAll)
+		{
+			return S1.length();
+		}
+		int counter = 0;
+		for (int i = 0; i < S1.length(); i++)
+		{
+			if (WhatToCount == enWhatToCount::CapitalLetters && isupper(S1[i]))
+				counter++;
+			if (WhatToCount == enWhatToCount::SmallLetters && islower(S1[i]))
+				counter++;
+		}
+
+		return counter;
+	}
+	int CountSmallLetters(string S1)
+	{
+		int counter = 0;
+		for (int i = 0; i < S1.length(); i++)
+		{
+			if (islower(S1[i]))
+				counter++;
+		}
+
+		return counter;
+	}
+	int CountCapitalLetters(string S1)
+	{
+		int counter = 0;
+		for (int i = 0; i < S1.length(); i++)
+		{
+			if (isupper(S1[i]))
+				counter++;
+		}
+
+		return counter;
+	}
+
+
+	// Problem 30
+
+	short CountLetter(string S1, char C1)
+	{
+		int Count = 0;
+		for (int i = 0; i < S1.length(); i++)
+		{
+			if (S1[i] == C1)
+				Count++;
+		}
+		return Count;
+	}
+
+
+	// Problem 31
+
+	short CountLetter2(string S1, char C1, bool MatchCase = true)
+	{
+		int Count = 0;
+		for (int i = 0; i < S1.length(); i++)
+		{
+			if (MatchCase)
+			{
+				if (S1[i] == C1)
+					Count++;
+			}
+			else
+			{
+				if (tolower(S1[i]) == tolower(C1))
+					Count++;
+			}
+		}
+		return Count;
+	}
+
+	
+	
+	// Problem 32
+	
+	bool IsVowels(char C1)
+	{
+		C1 = tolower(C1);
+		return(C1 == 'a' || C1 == 'e' || C1 == 'i' || C1 == 'o' || C1 == 'u');
+	}
+
+	
+	// Problem 33
+	
+	short CountVowels(string S1)
+	{
+		int Count = 0;
+		for (int i = 0; i < S1.length(); i++)
+		{
+			if (IsVowels(S1[i]))
+				Count++;
+		}
+		return Count;
+	}
+	
+	// Problem 34
+	
+	void PrintAllVowelsInString(string S1)
+	{
+		for (int i = 0; i < S1.length(); i++)
+		{
+			if (IsVowels(S1[i]))
+				cout << S1[i] << " ";
+		}
+		cout << endl;
+	}
+	
+	// Problem 35
+	
+	
+
+	void PrintEachWordInString(string S1)
+	{
+		string sWord;
+		short pos = 0;
+		string deiln = " ";
+		while ((pos = S1.find(deiln)) != std::string::npos)
+		{
+			sWord = S1.substr(0, pos);
+			if (sWord != "")
+			{
+				cout << sWord << endl;
+			}
+			S1.erase(0, pos + deiln.length());
+		}
+		if (S1 != "")
+		{
+			cout << S1 << endl;
+		}
+	}
+
+	// Problem 36
+
+	short CountWords(string S1)
+	{
+		string sWord;
+		short pos = 0;
+		short counter = 0;
+		string deiln = " ";
+		while ((pos = S1.find(deiln)) != std::string::npos)
+		{
+			sWord = S1.substr(0, pos);
+			if (sWord != "")
+			{
+				counter++;
+			}
+			S1.erase(0, pos + deiln.length());
+		}
+		if (S1 != "")
+		{
+			counter++;
+		}
+		return counter;
+	}
+	
+	// Problem 37
+	
+
+	vector<string> SplitString(string S1, string deiln = " ")
+	{
+		vector<string>vString;
+
+		string sWord;
+		short pos = 0;
+
+		while ((pos = S1.find(deiln)) != std::string::npos)
+		{
+			sWord = S1.substr(0, pos);
+			if (sWord != "")
+			{
+				vString.push_back(sWord);
+			}
+			S1.erase(0, pos + deiln.length());
+		}
+		if (S1 != "")
+		{
+			vString.push_back(S1);
+		}
+		return vString;
+	}
+
+
+	
+	// Problem 38
+	
+
+	string TrimLeft(string S1)
+	{
+
+		for (short i = 0; i < S1.length(); i++)
+		{
+			if (S1[i] != ' ')
+			{
+				return S1.substr(i, S1.length() - i);
+			}
+
+		}
+		return "";
+	}
+	string TrimRight(string S1)
+	{
+
+		for (short i = S1.length() - 1; i >= 0; i--)
+		{
+			if (S1[i] != ' ')
+			{
+				return S1.substr(0, i + 1);
+			}
+
+		}
+		return "";
+	}
+	string Trim(string S1)
+	{
+		return TrimLeft(TrimRight((S1)));
+	}
+
+
+
+	
+	// Problem 39
+	
+
+	string JoinString(vector<string>vString, string dilen)
+	{
+
+		string s1 = "";
+
+		for (string s : vString)
+		{
+			s1 = s1 + s + dilen;
+		}
+
+		return s1.substr(0, s1.length() - dilen.length());
+	}
+
+
+
+	
+	// Problem 40
+	
+	
+	string JoinString(string arr[], int length, string deiln)
+	{
+		string s1 = "";
+
+		for (short i = 0; i < length; i++)
+		{
+			s1 = s1 + arr[i] + deiln;
+		}
+		return s1.substr(0, s1.length() - deiln.length());
+	}
+
+	// Problem 41
+	
+	string ReverseWordsInString(string s1)
+	{
+
+		vector<string>vstring;
+		string s2 = "";
+
+		vstring = MyProblm3::SplitString(s1, " ");
+
+		vector<string>::iterator iter = vstring.end();
+
+		while (iter != vstring.begin())
+		{
+			iter--;
+
+			s2 += *iter + " ";
+
+		}
+
+		s2 = s2.substr(0, s2.length() - 1);
+
+		return s2;
+	}
+	
+	// Problem 42
+	
+
+	string ReplaceWordInStringUsingBuiltInFunction(string s1, string ToReplace, string sReplace)
+	{
+		short pos = s1.find(ToReplace);
+
+		while (pos != std::string::npos)
+		{
+			s1 = s1.replace(pos, ToReplace.length(), sReplace);
+
+			pos = s1.find(ToReplace);
+		}
+		return s1;
+	}
+
+
+
+	
+	// Problem 43
+	
+	string ReplaceWordInStringUsingSplit(string s1, string StringToReplace, string sRepalceTo, bool MatchCase = true)
+	{
+
+		vector<string>vstring = SplitString(s1, " ");
+
+		for (string& s : vstring)
+		{
+			if (MatchCase)
+			{
+				if (s == StringToReplace)
+				{
+					s = sRepalceTo;
+				}
+			}
+			else
+			{
+				if (LowerAllString(s) == LowerAllString(StringToReplace))
+				{
+					s = sRepalceTo;
+				}
+			}
+		}
+		return  JoinString(vstring, " ");
+	}
+
+
+	
+	// Problem 44
+
+	string RemovePunctuationsFromString(string S1)
+	{
+		string s2 = "";
+
+		for (short i = 0; i < S1.length(); i++)
+		{
+			if (!ispunct(S1[i]))
+			{
+				s2 += S1[i];
+			}
+
+		}
+		return s2;
+
+	}
+
+
+	
+	
+	// Problem 45
+	
+	
+	struct clsUser
+	{
+		string AcccountNumber = "";
+		string Pin = "";
+		string Name = "";
+		string Phone = "";
+		short AccountBalance = 0;
+		bool MarkForDelete = false;
+	};
+
+	clsUser ReadClientData()
+	{
+		clsUser Client;
+
+		cout << "Enter Your Account Number : ";
+		getline(cin, Client.AcccountNumber);
+
+		cout << "Enter Your Pincode : ";
+		getline(cin, Client.Pin);
+
+		cout << "Enter Your Name : ";
+		getline(cin, Client.Name);
+
+		cout << "Enter Your Phone Number : ";
+		getline(cin, Client.Phone);
+
+		cout << "Enter Your Account Balance : ";
+		cin >> Client.AccountBalance;
+
+		return Client;
+	}
+
+	string ConvertRecordToLine(clsUser Client, string Seperator = "#//#")
+	{
+		string stClientRecord = "";
+
+		stClientRecord += Client.AcccountNumber + Seperator;
+		stClientRecord += Client.Pin + Seperator;
+		stClientRecord += Client.Name + Seperator;
+		stClientRecord += Client.Phone + Seperator;
+		stClientRecord += to_string(Client.AccountBalance);
+
+		return stClientRecord;
+	}
+
+
+	// Problem 46
+	
+
+	clsUser ConvertLinetoRecord(string Line, string Seperator = "#//#")
+	{
+		clsUser Client;
+		vector<string>Vclient = MyProblm3::SplitString(Line, Seperator);
+
+		Client.AcccountNumber = Vclient[0];
+		Client.Pin = Vclient[1];
+		Client.Name = Vclient[2];
+		Client.Phone = Vclient[3];
+		Client.AccountBalance = stod((Vclient[4]));
+
+		return Client;
+	}
+
+	void PrintClientRecord1(clsUser Client)
+	{
+		cout << "Account Number: " << Client.AcccountNumber << endl;
+		cout << "Pin Code      : " << Client.Pin << endl;
+		cout << "Name          : " << Client.Name << endl;
+		cout << "Phone         : " << Client.Phone << endl;
+		cout << "Account Balance: " << Client.AccountBalance << endl;
+	}
+
+
+	
+	// Problem 47
+	
+	const string ClientsFileName = "Clients.txt";
+	void AddDataLineToFile(string FileName, string stDataLine)
+	{
+		fstream MyFile;
+		MyFile.open(FileName, ios::out | ios::app);
+
+		if (MyFile.is_open())
+		{
+			MyFile << stDataLine << endl;
+
+			MyFile.close();
+		}
+	}
+	void AaddNewClient()
+	{
+		clsUser Client;
+		Client = ReadClientData();
+		AddDataLineToFile(ClientsFileName, ConvertRecordToLine(Client));
+	}
+	void AddClients()
+	{
+
+		char a = 'Y';
+
+		do
+		{
+			system("cls");
+			cout << "Adding New Client:\n\n";
+
+			AaddNewClient();
+
+			cout << "\nClient Added Successfully, do you want to add more clients? Y/N? ";
+			cin >> a;
+
+		} while (toupper(a == 'y'));
+
+	}
+	
+	// Problem 48
+	
+	
+	vector<clsUser>LoadCleintsDataFromFile(string FileName)
+	{
+		vector<clsUser>vClient;
+
+		fstream MyFile;
+		MyFile.open(FileName, ios::in);
+
+		if (MyFile.is_open())
+		{
+			clsUser Client;
+			string Line;
+			while (getline(MyFile, Line))
+			{
+
+				Client = ConvertLinetoRecord(Line);
+
+				vClient.push_back(Client);
+
+			}
+			MyFile.close();
+		}
+		return vClient;
+
+	}
+	void PrintClientRecord(clsUser Client)
+	{
+		cout << "| " << setw(15) << left << Client.AcccountNumber;
+		cout << "| " << setw(10) << left << Client.Pin;
+		cout << "| " << setw(20) << left << Client.Name;
+		cout << "| " << setw(12) << left << Client.Phone;
+		cout << "| " << setw(12) << left << Client.AccountBalance;
+	}
+
+	void PrintAllClientsData(vector<clsUser>vClient)
+	{
+
+		cout << "\n\t\t\t\t Client List (" << vClient.size() << ") Client(s).";
+		cout << "\n ____________________________________________";
+		cout << "____________________________________________\n" << endl;;
+
+		cout << "| " << left << setw(15) << "Account Number";
+		cout << "| " << left << setw(10) << "Pin Code";
+		cout << "| " << left << setw(20) << "Client Name";
+		cout << "| " << left << setw(12) << "Phone Number";
+		cout << "| " << left << setw(12) << "AccountBalance";
+		cout << "\n ____________________________________________";
+		cout << "____________________________________________\n" << endl;;
+
+		for (clsUser C : vClient)
+		{
+			PrintClientRecord(C);
+			cout << endl;
+		}
+		cout << "\n ____________________________________________";
+		cout << "____________________________________________\n" << endl;;
+
+
+	}
+
+	
+	// Problem 49
+	
+	bool FoundClientWithAccount(clsUser& Client, string Account)
+	{
+		vector<clsUser>vClient = LoadCleintsDataFromFile(ClientsFileName);
+
+		for (clsUser C : vClient)
+		{
+			if (C.AcccountNumber == Account)
+			{
+				Client = C;
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	
+	// Problem 50
+
+	bool FoundClientWithAccount2(string Account, clsUser& Client, vector<clsUser>vClient)
+	{
+		for (clsUser C : vClient)
+		{
+			if (C.AcccountNumber == Account)
+			{
+				Client = C;
+				return true;
+			}
+		}
+		return false;
+
+	}
+	bool MarkClientForDeleteByAccountNumber(string Account, vector<clsUser>& vClient)
+	{
+		for (clsUser& C : vClient)
+		{
+			if (C.AcccountNumber == Account)
+			{
+				C.MarkForDelete = true;
+				return true;
+			}
+		}
+		return false;
+	}
+	vector<clsUser>SaveCleintsDataToFile(string FileName, vector<clsUser>vClient)
+	{
+
+		fstream MyFile;
+		MyFile.open(FileName, ios::out);
+
+		string DataLine;
+
+		if (MyFile.is_open())
+		{
+			for (clsUser C : vClient)
+			{
+				if (C.MarkForDelete == false)
+				{
+					DataLine = ConvertRecordToLine(C);
+					MyFile << DataLine << endl;
+				}
+			}
+			MyFile.close();
+		}
+		return vClient;
+	}
+
+	bool DeleteClientByAccountNumber(string Account, vector<clsUser>& vClient)
+	{
+		char a = 'n';
+
+		clsUser Client;
+
+		if (FoundClientWithAccount2(Account, Client, vClient))
+		{
+			PrintClientRecord1(Client);
+
+
+			cout << "\n\nAre You Sure You Want Delete This Client ? Y/N ?: ";
+			cin >> a;
+
+			if (a == 'y' || a == 'Y')
+			{
+
+				MarkClientForDeleteByAccountNumber(Account, vClient);
+				SaveCleintsDataToFile(ClientsFileName, vClient);
+
+
+				vClient = LoadCleintsDataFromFile(ClientsFileName);
+				cout << "\n\nClient Deleted Successfully.";
+				return true;
+			}
+
+
+		}
+		else
+		{
+			cout << "Client With Account Number (B33) Not Found! \n";
+			return false;
+		}
+
+	}
+
+	// Problem 51
+	bool FindClientByAccountNumber2(string Acount, vector<clsUser>vClient, clsUser& Client)
+	{
+		for (clsUser C : vClient)
+		{
+			if (C.AcccountNumber == Acount)
+			{
+				Client = C;
+				return true;
+			}
+		}
+		return false;
+	}
+	clsUser ChangeClientRecord(string Account)
+	{
+		clsUser Client;
+
+		Client.AcccountNumber = Account;
+
+		cout << "Enter Your Pincode : ";
+		getline(cin, Client.Pin);
+
+		cout << "Enter Your Name : ";
+		getline(cin, Client.Name);
+
+		cout << "Enter Your Phone Number : ";
+		getline(cin, Client.Phone);
+
+		cout << "Enter Your Account Balance : ";
+		cin >> Client.AccountBalance;
+
+		return Client;
+	}
+	bool UpdateClientByAccountNumber(string AccountNumber, vector<clsUser>& vClients)
+	{
+		clsUser Client;
+		char Answer = 'n';
+
+		if (FindClientByAccountNumber2(AccountNumber, vClients, Client))
+		{
+			PrintClientRecord1(Client);
+			cout << "\n\nAre you sure you want update this client? y/n ? ";
+			cin >> Answer;
+			if (Answer == 'y' || Answer == 'Y')
+			{
+				for (clsUser& C : vClients)
+				{
+					if (C.AcccountNumber == AccountNumber)
+					{
+						C = ChangeClientRecord(AccountNumber);
+						break;
+					}
+				}
+				SaveCleintsDataToFile(ClientsFileName, vClients);
+				cout << "\n\nClient Updated Successfully."; return true;
+			}
+		}
+		else
+		{
+			cout << "\nClient with Account Number (" << AccountNumber << ") is Not Found!"; return false;
+		}
+	}
+
+
+
+
+
+
+
+
+
+	// Project 1 My Sloving
+
+	/*
+
+	void ShowAllClientList()
+	{
+		vector<sClient>vClient = LoadCleintsDataFromFile(ClientsFileName);
+		PrintAllClientsData(vClient);
+	}
+	void DeleteClient()
+	{
+		cout << endl;
+		cout << "Enter Your Account Number For Deleted : ";
+		string s = "";
+		getline(cin >> ws, s);
+		vector<sClient>vClient = LoadCleintsDataFromFile(ClientsFileName);
+		DeleteClientByAccountNumber(s, vClient);
+	}
+	void UpdateClient()
+	{
+		vector<sClient>vClient = LoadCleintsDataFromFile(ClientsFileName);
+
+		cout << endl;
+		cout << "\nPlease Enter Account Number : ";
+		string s = "";
+		getline(cin >> ws, s);
+
+		UpdateClientByAccountNumber(s, vClient);
+
+	}
+	bool FindClientByAccountNumber(string AccountNumber, sClient& Client)
+	{
+		vector <sClient> vClients
+			= LoadCleintsDataFromFile(ClientsFileName);
+		for (sClient C : vClients)
+		{
+			if (C.AcccountNumber == AccountNumber)
+			{
+				Client = C;
+				return true;
+			}
+		}
+		return false;
+	}
+	void FoindClient()
+	{
+		sClient Client;
+
+		cout << endl;
+		cout << "\nPlease Enter Account Number : ";
+		string s;
+		getline(cin >> ws, s);
+		if (FindClientByAccountNumber(s, Client))
+		{
+			PrintClientRecord1(Client);
+		}
+		else
+		{
+			cout << "Client With Account Number [" << s << "]" << "is Not Found!\n";
+		}
+	}
+
+	void ShowAddClient(int Number)
+	{
+		switch (Number)
+		{
+		case 1:
+		{
+			//cout << "\n=============================================\n";
+			//cout << "\t   Show Client ("<<vClient.size()<<")List. ";
+			//cout << "\n=============================================\n";
+			break;
+		}
+		case 2:
+		{
+			cout << "\n=============================================\n";
+			cout << "\t     Add New Clients Screen";
+			cout << "\n=============================================\n";
+			break;
+		}
+		case 3:
+		{
+			cout << "\n=============================================\n";
+			cout << "\t     Delete Client  ";
+			cout << "\n=============================================\n";
+			break;
+		}
+		case 4:
+		{
+			cout << "\n=============================================\n";
+			cout << "\t   Update Client Info ";
+			cout << "\n=============================================\n";
+			break;
+		}
+		case 5:
+		{
+			cout << "\n=============================================\n";
+			cout << "\t    Find Clint ";
+			cout << "\n=============================================\n";
+			break;
+		}
+		case 6:
+		{
+			cout << "\n=============================================\n";
+			cout << "\t    Program Ends :-)";
+			cout << "\n=============================================\n";
+			break;
+		}
+		}
+	}
+	void ShowMenueScreen()
+	{
+
+		system("cls");
+		cout << "\n=============================================\n";
+
+		cout << "\t    Main Menue Screen";
+		cout << "\n=============================================\n";
+		cout << "\t[1] Show Client List.\n";
+		cout << "\t[2] Add New Client.\n";
+		cout << "\t[3] Delete Client.\n";
+		cout << "\t[4] Update Client Info.\n";
+		cout << "\t[5] Find Clint.\n";
+		cout << "\t[6] Exit.\n";
+		cout << "=============================================\n";
+
+
+
+	}
+	void GoBack()
+	{
+		system("pause");
+		system("cls");
+		ShowMenueScreen();
+	}
+	void StartProject(int UserChoise)
+	{
+
+		switch (UserChoise)
+		{
+
+		case 1:
+		{
+			system("cls");
+			ShowAddClient(UserChoise);
+			ShowAllClientList();
+			GoBack();
+			break;
+		}
+		case 2:
+		{
+			system("cls");
+			ShowAddClient(UserChoise);
+			AddClients();
+			GoBack();
+			break;;
+
+		}
+		case 3:
+		{
+			system("cls");
+			ShowAddClient(UserChoise);
+			DeleteClient();
+			GoBack();
+
+			break;
+		}
+		case 4:
+		{
+			system("cls");
+			ShowAddClient(UserChoise);
+			UpdateClient();
+			GoBack();
+			break;
+		}
+		case 5:
+		{
+			system("cls");
+			ShowAddClient(UserChoise);
+			FoindClient();
+			GoBack();
+
+			break;
+		}
+		case 6:
+		{
+			system("cls");
+			ShowAddClient(UserChoise);
+			exit(0);
+
+		}
+		}
+	}
+	void StartProject()
+	{
+		ShowMenueScreen();
+		do
+		{
+
+			int a = MyReadInput::ReadNumber("Choose What Do You Want To Do ? [1 To 6] ?");
+
+			StartProject(a);
+		} while (6);
+	}
+	
+	*/
+	
+	
+	// Project 1
+
+/* // Name File
+
+const string ClientsFileName = "Clients.txt";
+void ShowMainMenue();
+// struct Client
+struct sClient
+{
+	string AcccountNumber = "";
+	string Pin = "";
+	string Name = "";
+	string Phone = "";
+	short AccountBalance = 0;
+	bool MarkForDelete = false;
+};
+// Functions To Convert Line To Record
+sClient ConvertLinetoRecord(string Line, string Seperator = "#//#")
+{
+	sClient Client;
+	vector<string>Vclient = MyProblm3::SplitString(Line, Seperator);
+
+	Client.AcccountNumber = Vclient[0];
+	Client.Pin = Vclient[1];
+	Client.Name = Vclient[2];
+	Client.Phone = Vclient[3];
+	Client.AccountBalance = stod((Vclient[4]));
+
+	return Client;
+}
+// Functions To Convert Record To Line
+string ConvertRecordToLine(sClient Client, string Seperator = "#//#")
+{
+	string stClientRecord = "";
+
+	stClientRecord += Client.AcccountNumber + Seperator;
+	stClientRecord += Client.Pin + Seperator;
+	stClientRecord += Client.Name + Seperator;
+	stClientRecord += Client.Phone + Seperator;
+	stClientRecord += to_string(Client.AccountBalance);
+
+	return stClientRecord;
+}
+bool ClientExistsByAccountNumber(string AccountNumber, string FileName)
+{
+
+	vector <sClient> vClients;
+	fstream MyFile;  
+	MyFile.open(FileName, ios::in); //read Mode
+	
+	if (MyFile.is_open())
+	{
+		string Line;
+		sClient Client;
+		while (getline(MyFile, Line))
+		{
+			Client = ConvertLinetoRecord(Line);
+			if (Client.AcccountNumber ==AccountNumber)
+			{
+				MyFile.close();
+				return true;
+			}
+			vClients.push_back(Client);  
+		}
+		MyFile.close();
+	}
+	return false;
+} 
+sClient ReadNewClient()
+{
+	sClient Client;
+	
+	cout << "Enter Your Account Number : ";
+	getline(cin >> ws, Client.AcccountNumber);
+
+
+	while (((ClientExistsByAccountNumber(Client.AcccountNumber, ClientsFileName) == true)))
+	{
+		cout << "\nClient With [" << Client.AcccountNumber << "] Already Exists : Please Enter Another Account Number ? ";
+		getline(cin >> ws, Client.AcccountNumber);
+	}
+
+	cout << "Enter Your Pincode : ";
+	getline(cin, Client.Pin);
+
+	cout << "Enter Your Name : ";
+	getline(cin, Client.Name);
+
+	cout << "Enter Your Phone Number : ";
+	getline(cin, Client.Phone);
+
+	cout << "Enter Your Account Balance : ";
+	cin >> Client.AccountBalance;
+
+	return Client;
+}
+// Functions To Load Clients
+vector<sClient>LoadCleintsDataFromFile(string FileName)
+{
+	vector<sClient>vClient;
+
+	fstream MyFile;
+	MyFile.open(FileName, ios::in);
+
+	if (MyFile.is_open())
+	{
+		sClient Client;
+		string Line;
+		while (getline(MyFile, Line))
+		{
+
+			Client = ConvertLinetoRecord(Line);
+
+			vClient.push_back(Client);
+
+		}
+		MyFile.close();
+	}
+	return vClient;
+
+}
+// Functions To Print List Clients
+void PrintClientRecordLine(sClient Client)
+{
+	cout << "| " << setw(15) << left << Client.AcccountNumber;
+	cout << "| " << setw(10) << left << Client.Pin;
+	cout << "| " << setw(20) << left << Client.Name;
+	cout << "| " << setw(12) << left << Client.Phone;
+	cout << "| " << setw(12) << left << Client.AccountBalance;
+}
+void ShowAllClientsScreen()
+{
+	vector<sClient>vClient = LoadCleintsDataFromFile(ClientsFileName);
+	cout << "\n\t\t\t\t Client List (" << vClient.size() << ") Client(s).";
+	cout << "\n ____________________________________________";
+	cout << "____________________________________________\n" << endl;;
+
+	cout << "| " << left << setw(15) << "Account Number";
+	cout << "| " << left << setw(10) << "Pin Code";
+	cout << "| " << left << setw(20) << "Client Name";
+	cout << "| " << left << setw(12) << "Phone Number";
+	cout << "| " << left << setw(12) << "AccountBalance";
+	cout << "\n ____________________________________________";
+	cout << "____________________________________________\n" << endl;;
+
+	if (vClient.size() == 0)
+		cout << "\t\t\t No Clients Available In the System!";
+	else
+		for (sClient C : vClient)
+		{
+			PrintClientRecordLine(C);
+			cout << endl;
+		}
+	cout << "\n ____________________________________________";
+	cout << "____________________________________________\n" << endl;;
+}
+// Functions Print Card
+void PrintClientCard(sClient Client)
+{
+	cout << "\nThe following are the client details:\n";
+	cout << "\n=============================================\n";
+	cout << "Account Number: " << Client.AcccountNumber << endl;
+	cout << "Pin Code      : " << Client.Pin << endl;
+	cout << "Name          : " << Client.Name << endl;
+	cout << "Phone         : " << Client.Phone << endl;
+	cout << "Account Balance: " << Client.AccountBalance << endl;
+	cout << "=============================================\n\n";
+}
+// Functions To Find Client With Account Number
+bool FindClientByAccountNumber(string AccountNumber, sClient& Client, vector <sClient> vClients)
+{
+
+	for (sClient C : vClients)
+	{
+		if (C.AcccountNumber == AccountNumber)
+		{
+			Client = C;
+			return true;
+		}
+	}
+	return false;
+}
+// Functions To Update
+sClient ChangeClientRecord(string Account)
+{
+	sClient Client;
+
+	Client.AcccountNumber = Account;
+
+	cout << "Enter Your Pincode : ";
+	getline(cin >> ws, Client.Pin);
+
+	cout << "Enter Your Name : ";
+	getline(cin, Client.Name);
+
+	cout << "Enter Your Phone Number : ";
+	getline(cin, Client.Phone);
+
+	cout << "Enter Your Account Balance : ";
+	cin >> Client.AccountBalance;
+
+	return Client;
+}
+// Functions To Delete
+bool MarkClientForDeleteByAccountNumber(string Account, vector<sClient>& vClient)
+{
+	for (sClient& C : vClient)
+	{
+		if (C.AcccountNumber == Account)
+		{
+			C.MarkForDelete = true;
+			return true;
+		}
+	}
+	return false;
+}
+vector<sClient>SaveCleintsDataToFile(string FileName, vector<sClient>vClient)
+{
+
+	fstream MyFile;
+	MyFile.open(FileName, ios::out);
+
+	string DataLine;
+
+	if (MyFile.is_open())
+	{
+		for (sClient C : vClient)
+		{
+			if (C.MarkForDelete == false)
+			{
+				DataLine = ConvertRecordToLine(C);
+				MyFile << DataLine << endl;
+			}
+		}
+		MyFile.close();
+	}
+	return vClient;
+}
+// Functions To Add New Client
+void AddDataLineToFile(string FileName, string stDataLine)
+{
+	fstream MyFile;
+	MyFile.open(FileName, ios::out | ios::app);
+
+	if (MyFile.is_open())
+	{
+		MyFile << stDataLine << endl;
+
+		MyFile.close();
+	}
+}
+void  AddNewClient()
+{
+	sClient Client;
+	Client = ReadNewClient();
+	AddDataLineToFile(ClientsFileName, ConvertRecordToLine(Client));
+}
+void AddNewClients()
+{
+
+	char AddMore = 'Y';
+	do
+	{
+		//system("cls");
+		cout << "Adding New Client:\n\n";
+		AddNewClient();
+		cout << "\nClient Added Successfully, do you want to add more clients? Y/N? ";
+		cin >> AddMore;
+	} while (toupper(AddMore) == 'Y');
+
+}
+bool DeleteClientByAccountNumber(string Account, vector<sClient>& vClient)
+{
+	char a = 'n';
+
+	sClient Client;
+
+	if (FindClientByAccountNumber(Account,Client, vClient))
+	{
+		PrintClientCard(Client);
+
+
+		cout << "\n\nAre You Sure You Want Delete This Client ? Y/N ?: ";
+		cin >> a;
+
+		if (a == 'y' || a == 'Y')
+		{
+
+			MarkClientForDeleteByAccountNumber(Account, vClient);
+			SaveCleintsDataToFile(ClientsFileName, vClient);
+
+
+			vClient = LoadCleintsDataFromFile(ClientsFileName);
+			cout << "\n\nClient Deleted Successfully.\n";
+			return true;
+		}
+	}
+	else
+	{
+		cout << "Client With Account Number (B33) Not Found! \n";
+		return false;
+	}
+
+}
+bool UpdateClientByAccountNumber(string AccountNumber, vector<sClient>& vClients)
+{
+	sClient Client;
+	char Answer = 'n';
+
+	if (FindClientByAccountNumber(AccountNumber, Client, vClients))
+	{
+		PrintClientCard(Client);
+		cout << "\n\nAre you sure you want update this client? y/n ? ";
+		cin >> Answer;
+		if (Answer == 'y' || Answer == 'Y')
+		{
+			for (sClient& C : vClients)
+			{
+				if (C.AcccountNumber == AccountNumber)
+				{
+					C = ChangeClientRecord(AccountNumber);
+					break;
+				}
+			}
+			SaveCleintsDataToFile(ClientsFileName, vClients);
+			cout << "\n\nClient Updated Successfully.\n";
+			return true;
+		}
+	}
+	else
+	{
+		cout << "\nClient with Account Number (" << AccountNumber << ") is Not Found!\n";
+		return false;
+	}
+}
+//Read Client Account 
+string ReadClientAccountNumber()
+{
+	string AccountNumber = "";
+	cout << "\nPlease enter AccountNumber? ";
+	cin >> AccountNumber;
+	return AccountNumber;
+}
+// Show Delete In Screen
+void ShowDelete1ClientScreen()
+{
+	cout << "\n=============================================\n";
+	cout << "\t     Delete Client  ";
+	cout << "\n=============================================\n";
+	vector<sClient>vClient = LoadCleintsDataFromFile(ClientsFileName);
+	string AccountNumber = ReadClientAccountNumber();
+	DeleteClientByAccountNumber(AccountNumber, vClient);
+}
+// Show Update In Screen
+void ShowUpdateClientScreen()
+{
+	cout << "\n=============================================\n";
+	cout << "\t   Update Client Info ";
+	cout << "\n=============================================\n";
+	vector<sClient>vClient = LoadCleintsDataFromFile(ClientsFileName);
+
+	cout << endl;
+	cout << "\nPlease Enter Account Number : ";
+	string s = "";
+	getline(cin >> ws, s);
+
+	UpdateClientByAccountNumber(s, vClient);
+}
+// Show Add New Client In Screen
+void ShowAddNewClientScreen()
+{
+	cout << "\n=============================================\n";
+	cout << "\t     Add New Clients Screen";
+	cout << "\n=============================================\n";
+	AddNewClients();
+}
+// Show Find Clinet In Screen
+void ShowFindClientScreen()
+{
+	cout << "\n=============================================\n";
+	cout << "\t    Find Clint ";
+	cout << "\n=============================================\n";
+	vector<sClient> vClient = LoadCleintsDataFromFile(ClientsFileName);
+	sClient Client;
+	string Accountnumber = ReadClientAccountNumber();
+	if (FindClientByAccountNumber(Accountnumber, Client, vClient))
+		PrintClientCard(Client);
+	else
+		cout << "\nClient with Account Number[" << Accountnumber << "] is not found!";
+}
+// Show End In Screen
+void ShowEndScreen()
+{
+	cout << "\n=============================================\n";
+	cout << "\t    Program Ends :-)";
+	cout << "\n=============================================\n";
+}
+// Crate enum Menue
+enum enMainMenueOptions { eClientList = 1, eAddNewClient1 = 2, eDeleteClient = 3, eUpdateClient = 4, eFindClient = 5, eExit = 6 };
+// Go Back Function
+void GoBackToMainMenue()
+{
+
+	cout << "\n\nPress any key to go back to Main Menue...";
+	system("pause>0");
+	ShowMainMenue();
+}
+// Read MenueOption
+short ReadMainMenueOption()
+{
+	cout << "Choose what do you want to do? [1 to 6]? ";
+	short Choice = 0;
+	cin >> Choice;
+	return Choice;
+}
+// Functiont PerFromMain
+void PerfromMainMenueOption(enMainMenueOptions MenueOptions)
+{
+
+	switch (MenueOptions)
+	{
+
+	case enMainMenueOptions::eClientList:
+	{
+		system("cls");
+		ShowAllClientsScreen();
+		GoBackToMainMenue();
+		break;
+	}
+	case enMainMenueOptions::eAddNewClient1:
+	{
+		system("cls");
+		ShowAddNewClientScreen();
+		GoBackToMainMenue();
+		break;
+	}
+	case enMainMenueOptions::eDeleteClient:
+	{
+		system("cls");
+		ShowDelete1ClientScreen();
+		GoBackToMainMenue();
+		break;
+	}
+	case enMainMenueOptions::eUpdateClient:
+	{
+		system("cls");
+		ShowUpdateClientScreen();
+		GoBackToMainMenue();
+		break;
+	}
+	case enMainMenueOptions::eFindClient:
+	{
+		system("cls");
+		ShowFindClientScreen();
+		GoBackToMainMenue();
+		break;
+	}
+	case enMainMenueOptions::eExit:
+	{
+		system("cls");
+		ShowEndScreen();
+		break;
+	}
+	}
+}
+// Show Resluts end Menue
+void ShowMainMenue()
+{
+
+	system("cls");
+	cout << "\n=============================================\n";
+
+	cout << "\t    Main Menue Screen";
+	cout << "\n=============================================\n";
+	cout << "\t[1] Show Client List.\n";
+	cout << "\t[2] Add New Client.\n";
+	cout << "\t[3] Delete Client.\n";
+	cout << "\t[4] Update Client Info.\n";
+	cout << "\t[5] Find Clint.\n";
+	cout << "\t[6] Exit.\n";
+	cout << "=============================================\n";
+
+	PerfromMainMenueOption((enMainMenueOptions)ReadMainMenueOption());
+
+}
+
+
+
+
+bool DepositBalanceToClientByAccountNumber(string AccountNumber,
+double Amount, vector <sClient>& vClients)
+{
+char Answer = 'n';
+cout << "\n\nAre you sure you want perfrom this transaction?
+y/n ? ";
+cin >> Answer;
+if (Answer == 'y' || Answer == 'Y')
+{
+for (sClient& C : vClients)
+{
+if (C.AccountNumber == AccountNumber)
+{
+C.AccountBalance += Amount;
+SaveCleintsDataToFile(ClientsFileName, vClients);
+cout << "\n\nDone Successfully. New balance is: "
+<< C.AccountBalance;
+return true;
+}
+}
+return false;
+}
+}
+
+
+void ShowDepositScreen()
+{
+cout << "\n-----------------------------------\n";
+cout << "\tDeposit Screen";
+cout << "\n-----------------------------------\n";
+sClient Client;
+vector <sClient> vClients =
+LoadCleintsDataFromFile(ClientsFileName);
+string AccountNumber = ReadClientAccountNumber();
+while (!FindClientByAccountNumber(AccountNumber, vClients,
+Client))
+{
+cout << "\nClient with [" << AccountNumber << "] does not
+exist.\n";
+AccountNumber = ReadClientAccountNumber();
+}
+PrintClientCard(Client);
+double Amount = 0;
+cout << "\nPlease enter deposit amount? ";
+cin >> Amount;
+DepositBalanceToClientByAccountNumber(AccountNumber, Amount,
+vClients);
+}
+
+
+ ShowWithDrawScreen()
+{
+cout << "\n-----------------------------------\n";
+cout << "\tWithdraw Screen";
+cout << "\n-----------------------------------\n";
+sClient Client;
+vector <sClient> vClients =
+LoadCleintsDataFromFile(ClientsFileName);
+string AccountNumber = ReadClientAccountNumber();
+while (!FindClientByAccountNumber(AccountNumber, vClients,
+Client))
+{
+cout << "\nClient with [" << AccountNumber << "] does not
+exist.\n";
+AccountNumber = ReadClientAccountNumber();
+}
+PrintClientCard(Client);
+double Amount = 0;
+cout << "\nPlease enter withdraw amount? ";
+cin >> Amount;
+//Validate that the amount does not exceeds the balance
+while (Amount > Client.AccountBalance)
+{
+cout << "\nAmount Exceeds the balance, you can withdraw up
+to : " << Client.AccountBalance << endl;
+cout << "Please enter another amount? ";
+cin >> Amount;
+}
+DepositBalanceToClientByAccountNumber(AccountNumber, Amount *
+-1, vClients);
+}
+
+
+
+
+void ShowTotalBalancesScreen()
+{
+ShowTotalBalances();
+}
+enum enTransactionsMenueOptions { eDeposit = 1, eWithdraw = 2,
+eShowTotalBalance = 3, eShowMainMenue = 4 };
+enum enMainMenueOptions { eListClients = 1, eAddNewClient = 2,
+eDeleteClient = 3, eUpdateClient = 4, eFindClient = 5,
+eShowTransactionsMenue = 6, eExit = 7 };
+void GoBackToMainMenue()
+{
+cout << "\n\nPress any key to go back to Main Menue...";
+system("pause>0");
+ShowMainMenue();
+}
+void GoBackToTransactionsMenue()
+{
+cout << "\n\nPress any key to go back to Transactions
+Menue...";
+system("pause>0");
+ShowTransactionsMenue();
+}
+short ReadTransactionsMenueOption()
+{
+cout << "Choose what do you want to do? [1 to 4]? ";
+short Choice = 0;
+cin >> Choice;
+return Choice;
+}
+
+void PerfromTranactionsMenueOption(enTransactionsMenueOptions
+TransactionMenueOption)
+{
+switch (TransactionMenueOption)
+{
+case enTransactionsMenueOptions::eDeposit:
+{
+system("cls");
+ShowDepositScreen();
+GoBackToTransactionsMenue();
+break;
+}
+case enTransactionsMenueOptions::eWithdraw:
+{
+system("cls");
+ShowWithDrawScreen();
+GoBackToTransactionsMenue();
+break;
+}
+case enTransactionsMenueOptions::eShowTotalBalance:
+{
+system("cls");
+ShowTotalBalancesScreen();
+GoBackToTransactionsMenue();
+break;
+}
+case enTransactionsMenueOptions::eShowMainMenue:
+{
+ShowMainMenue();
+}
+}
+}
+
+void ShowTransactionsMenue()
+{
+system("cls");
+cout << "===========================================\n";
+cout << "\t\tTransactions Menue Screen\n";
+cout << "===========================================\n";
+cout << "\t[1] Deposit.\n";
+cout << "\t[2] Withdraw.\n";
+cout << "\t[3] Total Balances.\n";
+cout << "\t[4] Main Menue.\n";
+cout << "===========================================\n";
+PerfromTranactionsMenueOption((enTransactionsMenueOptions)ReadTran
+sactionsMenueOption());
+}
+*/
+
+	// Project 2
+
+
+
+}
