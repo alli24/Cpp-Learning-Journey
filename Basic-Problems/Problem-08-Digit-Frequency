@@ -1,8 +1,6 @@
 #inclued <iostrem> // Include the iostream library for input/output operations. 
 using namespace std;  // Use the standard namespace to simplify access to standard functions.
 
-
-
 // Function: ReadPositiveNumber
 // Purpose: Prompts the user with a custom message to enter a positive number.
 //          Continues to prompt until the user enters a number greater than zero.
@@ -27,8 +25,6 @@ int ReadPositiveNumber(string Message)
 //   - DigitToCheck: The digit (as a short) to look for within the number.
 //   - Number: The main number in which to count the frequency of DigitToCheck.
 // Returns: An integer representing the number of times DigitToCheck appears in Number.
-
-
 int CountDigitFrequency(short DigitTocheck, int number)
 {
 	int Remainder = 0; // Initialize the frequency counter to zero.
@@ -47,7 +43,6 @@ int CountDigitFrequency(short DigitTocheck, int number)
 		}
 	}
 	return Frequency ; // return the total count of matching digits.
-  
 }
 
 // Main function: Entry point of the program.
