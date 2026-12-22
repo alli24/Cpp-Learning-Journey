@@ -18,3 +18,37 @@ int ReadPositiveNumber(string Message)
     
     return Number;  // Return the validated positive number.
 }
+
+// Function: PrintInvertedLetterPattern
+// Purpose: Prints an inverted letter pattern using uppercase letters.
+//          The pattern starts with the letter corresponding to ASCII code (65 + Number - 1)
+//          and decrements down to 'A' (ASCII 65). In each row, the letter is printed
+//          a decreasing number of times, starting from 'Number' times on the first row,
+//          down to 1 time on the last row.
+// Parameter: Number - the positive integer that determines the height of the pattern
+//                     and the number of times the first (highest) letter is printed.
+void PrintInvertedLetterPattern(int number)
+{
+	cout << endl; // Print an empty line for formatting.
+
+    // Outer loop: 'i' represents the ASCII code for the current letter.
+    // It starts at (65 + Number - 1) which is the highest letter to be printed,
+    // and decrements down to 65 ('A').
+	for (int i = 65 + number - 1; i >= 65; i--)
+	{
+		for (int j = 1; j <= number - (65 + number - 1 - i) ; j++)
+		{
+			cout << char(i); // Print the current letter (converted from its ASCII code).
+		}
+		cout << endl; // After printing the current row, move to the next line.
+	}
+}
+
+// Main function: Entry point of the program.
+int main()
+{
+    // Prompt the user to enter a positive number and use it to print the inverted letter pattern.
+    PrintInvertedLetterPattern(ReadPositiveNumber("Please enter a positive number?"));
+    
+    return 0;  // Return 0 to indicate successful program execution.
+}
