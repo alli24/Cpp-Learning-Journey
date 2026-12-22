@@ -18,3 +18,33 @@ int ReadPositiveNumber(string Message)
     
     return Number;  // Return the validated positive number.
 }
+
+// Function: PrintNumberPattern
+// Purpose: Prints a number pattern where each line prints the line number repeated as many times as the line number.
+//          The pattern is fixed to 5 lines, regardless of the input parameter.
+// Parameter: Number -  intended to be the basis for pattern size.
+void PrintNumberPattern(int number)
+{
+    cout << "\n";  // Print an empty line for formatting.
+
+    // Outer loop: Iterates from 1 to 5, representing each line of the pattern.
+	for (int i = 1; i <=number; i++)
+	{
+        // Inner loop: Prints the current number 'i' exactly 'i' times.
+		for (int j = 1; j <= i; j++)
+		{
+			cout << i; // Print the number i without any separator.
+		}
+		cout << endl; // Move to the next line after printing the current line's pattern.
+	}
+}
+
+// Main function: Program entry point.
+int main()
+{
+   // Prompt the user to enter a positive number (though it is not used in the pattern)
+    // and then call PrintNumberPattern to print the number pattern.
+    PrintNumberPattern(ReadPositiveNumber("Please Enter a Positve Number?"));
+        
+    return 0;  // Return 0 to indicate successful execution.
+}
