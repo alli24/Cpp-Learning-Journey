@@ -33,16 +33,6 @@ void FillArrayWithRandomNumbers(int arr[100], int &arrLength)
         arr[i] = RandomNumber(1, 100);
 }
 
-void Arrayshulff(int arr[100], int& arrLength)
-{
-   cout << "Enter Length To Array :\n";
-	 cin >> arrLength;
-	 for (int i = 0; i < arrLength; i++)
-	 {
-			arr[i] = RandomNumber(1, 100);
-	 }
-}
-
 // Function: PrintArray
 // Purpose: Prints the elements of an integer array separated by spaces.
 // Parameters:
